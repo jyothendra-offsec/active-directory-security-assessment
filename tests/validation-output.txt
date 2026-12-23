@@ -1,5 +1,14 @@
-PASS topology consistency
-PASS local Markdown links
-PASS CSV schemas
-PASS execution status remains unclaimed
-PASS PowerShell tree-sitter grammar (9 scripts; not runtime validation)
+PASS  topology addresses
+PASS  local Markdown links
+PASS  CSV columns
+PASS  ledger statuses backed by evidence
+PASS  00-Network.ps1
+PASS  01-NewForest.ps1
+PASS  02-SeedDirectory.ps1
+PASS  03-JoinDomain.ps1
+PASS  04-LoggingGPO.ps1
+PASS  05-AuditPolicy.ps1
+PASS  06-HealthCheck.ps1
+PASS  07-CollectEvidence.ps1
+PASS  08-TestSegmentation.ps1
+Parsed and linted with PSScriptAnalyzer 1.23.0 (PSAvoidUsingWriteHost excluded)

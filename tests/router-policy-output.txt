@@ -1,0 +1,27 @@
+1. No firewall loaded: every listener must answer
+PASS  all test paths                     expected open     observed open
+
+2. config/router.nft loaded
+PASS  WS01 -> DC01 tcp/53                expected open     observed open
+PASS  WS01 -> DC01 tcp/88                expected open     observed open
+PASS  WS01 -> DC01 tcp/445               expected open     observed open
+PASS  SRV01 -> DC01 tcp/389              expected open     observed open
+PASS  AUDIT01 -> DC01 tcp/88             expected open     observed open
+PASS  WS01 -> DC01 tcp/3389              expected blocked  observed blocked
+PASS  WS01 -> DC01 tcp/5985              expected blocked  observed blocked
+PASS  WS01 -> SRV01 tcp/445              expected blocked  observed blocked
+PASS  WS01 -> SRV01 tcp/3389             expected blocked  observed blocked
+PASS  WS01 -> SRV01 tcp/5985             expected blocked  observed blocked
+PASS  AUDIT01 -> SRV01 tcp/445           expected blocked  observed blocked
+PASS  SRV01 -> WS01 tcp/445              expected blocked  observed blocked
+PASS  DC01 -> SRV01 tcp/445              expected blocked  observed blocked
+
+3. Drop counter during a burst of 200 blocked packets
+PASS  packets counted                    expected 200      observed 200
+
+4. Temporary exception from LAB-SETUP section 5
+PASS  AUDIT01 -> SRV01 tcp/445           expected open     observed open
+PASS  WS01 -> SRV01 tcp/445              expected blocked  observed blocked
+PASS  AUDIT01 -> SRV01 after reload      expected blocked  observed blocked
+
+All checks passed
