@@ -16,7 +16,7 @@ Enable auditing before the test, verify it after Group Policy refresh, and expor
 | Directory modifications | 5136 | Requires appropriate Directory Service Changes auditing and SACL |
 | Processes and scripts | 4688; PowerShell Operational 4104 | Coverage depends on policy and execution route; logs may contain secrets |
 | Service installation | System 7045; Security 4697 if enabled | Not expected from read-only assessment; investigate unexpected activity |
-| Network boundary | FW01 nftables counters and kernel logs | Log messages are limited to 5 per second; the forward-chain drop counters count every blocked packet that passes through the router, and reset when the rules are reloaded. Packets sent to FW01 itself are dropped without a counter or log. Confirm the destination was listening |
+| Network boundary | FW01 nftables counters and kernel logs | Log messages are limited to 5 per second; the forward-chain drop counters count every blocked packet that passes through the router, and reset when the rules are reloaded. FW01 itself answers ping from the lab networks. Other new connections to it are dropped without a counter or log. Confirm the destination was listening |
 
 ## Local triage example
 

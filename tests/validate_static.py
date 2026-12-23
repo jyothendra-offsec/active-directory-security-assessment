@@ -47,7 +47,8 @@ def csv_shape():
 
 def ledger():
     header, *body = rows(ROOT / "templates/execution-ledger.csv")
-    for row in (dict(zip(header, r)) for r in body):
+    # csv_shape already reports rows with missing columns.
+    for row in (dict(zip(header, r)) for r in body if len(r) == len(header)):
         if row["status"] not in STATUSES:
             yield f"test {row['test_id']}: unknown status {row['status']!r}"
         elif row["retest_status"] not in STATUSES:
