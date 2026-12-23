@@ -99,7 +99,7 @@ For a lateral-movement exercise, add ONE temporary FW01 exception from AUDIT01 t
 sudo nft insert rule inet lab forward ip saddr 10.77.30.50 ip daddr 10.77.20.20 tcp dport 445 counter accept
 ```
 
-Use `insert`, not `add`. `add` places the rule after the final drop, where it never matches. To remove it, save the counters with `sudo nft -a list ruleset`, because the reload resets them to zero. Then reload the baseline with `sudo nft -f config/router.nft`. Connections that are already open survive the reload, so close the SMB session on AUDIT01 and retest with a new connection.
+Use `insert`, not `add`. `add` places the rule after the final drop, where it never matches. To remove it, save the counters to a file with `sudo nft -a list ruleset > ~/fw01-counters.txt`, because the reload resets them to zero. Then reload the baseline with `sudo nft -f config/router.nft`. Connections that are already open survive the reload, so close the SMB session on AUDIT01 and retest with a new connection.
 
 The Pass-the-Hash and weak-password exercises each need a disposable account. Create it on DC01, and delete it afterward with `Remove-ADUser`:
 

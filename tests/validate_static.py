@@ -50,13 +50,17 @@ def ledger():
     for row in (dict(zip(header, r)) for r in body):
         if row["status"] not in STATUSES:
             yield f"test {row['test_id']}: unknown status {row['status']!r}"
+        elif row["retest_status"] not in STATUSES:
+            yield f"test {row['test_id']}: unknown retest status {row['retest_status']!r}"
+        elif row["status"] == "NOT RUN" and row["retest_status"] != "NOT RUN":
+            yield f"test {row['test_id']}: retest recorded, but the test was not run"
         elif row["status"] != "NOT RUN" and (missing := [k for k in NEEDED if not row.get(k)]):
             yield f"test {row['test_id']}: {row['status']} without {', '.join(missing)}"
 
 
 failed = False
 for label, check in (("topology addresses", topology), ("local Markdown links", links),
-                     ("CSV columns", csv_shape), ("ledger statuses backed by evidence", ledger)):
+                     ("CSV columns", csv_shape), ("ledger fields complete", ledger)):
     problems = list(check())
     failed |= bool(problems)
     print(("FAIL  " if problems else "PASS  ") + label)

@@ -1,7 +1,7 @@
 PASS  topology addresses
 PASS  local Markdown links
 PASS  CSV columns
-PASS  ledger statuses backed by evidence
+PASS  ledger fields complete
 PASS  00-Network.ps1
 PASS  01-NewForest.ps1
 PASS  02-SeedDirectory.ps1

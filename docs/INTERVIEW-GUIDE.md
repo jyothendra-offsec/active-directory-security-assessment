@@ -2,7 +2,7 @@
 
 ## 60-second overview
 
-“This project is an isolated Active Directory assessment lab with a domain controller, member server, workstation, assessment host and routed firewall. PowerShell scripts configure identity objects and logging. The assessment workflow uses directory relationships to form attack-path hypotheses, validates prerequisites through controlled exercises, collects Windows and network evidence, and repeats the tests after remediation. So far the firewall policy and script syntax are tested on Linux. The Windows exercises have not been run yet.”
+“This project is the design and build scripts for an isolated Active Directory assessment lab with a domain controller, member server, workstation, assessment host and routed firewall. PowerShell scripts configure identity objects and logging. The assessment workflow uses directory relationships to form attack-path hypotheses, validates prerequisites through controlled exercises, collects Windows and network evidence, and repeats the tests after remediation. So far the firewall policy and script syntax are tested on Linux. The Windows lab has not been deployed, so no exercise has been run.”
 
 No Windows exercise has been executed yet. Describe a result as performed only when a completed ledger row and its evidence support it.
 
@@ -30,7 +30,7 @@ No Windows exercise has been executed yet. Describe a result as performed only w
 
 **Why no universal detection accuracy?** No labeled experiment set exists yet. Event visibility and prevention depend on settings, versions and protocols.
 
-**What did you actually automate?** Static host networking, AD forest creation, directory seeding, domain join, a logging GPO, local advanced audit policy, health checks, evidence exports and selected TCP reachability tests. VM/OS installation and advanced attack execution remain manual.
+**What did you actually automate?** Static host networking, AD forest creation, directory seeding, domain join, a logging GPO, local advanced audit policy, health checks, evidence exports and selected TCP reachability tests. VM/OS installation and advanced attack execution remain manual. The PowerShell scripts have been syntax-checked, not run on Windows.
 
 **Why is this not a telecom network simulation in full?** It models identity and segmented IT access. It does not model carrier signaling, radio/core networks, redundancy or production scale.
 

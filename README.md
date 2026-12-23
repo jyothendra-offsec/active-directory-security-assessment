@@ -70,7 +70,7 @@ These need no Windows VMs. The images show the saved output of real runs.
 sudo python3 tests/test_router_policy.py
 ```
 
-![Terminal output of the router policy test. All checks pass: domain ports on DC01 are open, access to SRV01 is blocked, and 200 of 200 dropped packets are counted.](assets/router-policy-test.png)
+![Terminal output of the router policy test. All checks pass: the tested domain ports on DC01 (TCP 53, 88, 389 and 445) are open, access to SRV01 is blocked, and 200 of 200 dropped packets are counted.](assets/router-policy-test.png)
 
 **Repository and script syntax.** The second command needs [PowerShell 7](https://github.com/PowerShell/PowerShell); it parses the scripts without running them.
 
