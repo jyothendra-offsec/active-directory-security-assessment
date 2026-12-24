@@ -12,5 +12,7 @@ foreach($log in 'Security','Microsoft-Windows-PowerShell/Operational'){
  if($LASTEXITCODE -ne 0){throw "Export failed: $log"}
 }
 Get-CimInstance Win32_OperatingSystem | Select-Object 'Caption','Version','BuildNumber' | ConvertTo-Json | Set-Content (Join-Path $dest 'os.json')
-Get-ChildItem $dest -File | Get-FileHash -Algorithm SHA256 | Select-Object 'Path','Hash' | Export-Csv (Join-Path $dest 'manifest.csv') -NoTypeInformation
+# Hash first, then write: a single pipeline would make the manifest hash itself.
+$hashes=Get-ChildItem $dest -File | Get-FileHash -Algorithm SHA256 | Select-Object 'Path','Hash'
+$hashes | Export-Csv (Join-Path $dest 'manifest.csv') -NoTypeInformation
 Write-Host "Evidence saved locally: $dest. Review and redact before sharing."

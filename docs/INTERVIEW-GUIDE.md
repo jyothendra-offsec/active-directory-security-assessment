@@ -2,9 +2,9 @@
 
 ## 60-second overview
 
-“This project is an isolated Active Directory assessment lab with a domain controller, member server, workstation, assessment host and routed firewall. PowerShell scripts configure identity objects and logging. The assessment workflow uses directory relationships to form attack-path hypotheses, validates prerequisites through controlled exercises, collects Windows and network evidence, and repeats the tests after remediation. The repository separates designed scenarios from executed results.”
+“This project is the design and build scripts for an isolated Active Directory assessment lab with a domain controller, member server, workstation, assessment host and routed firewall. PowerShell scripts configure identity objects and logging. The assessment workflow uses directory relationships to form attack-path hypotheses, validates prerequisites through controlled exercises, collects Windows and network evidence, and repeats the tests after remediation. So far the firewall policy and script syntax are tested on Linux. The Windows lab has not been deployed, so no exercise has been run.”
 
-Before saying “I performed” or “I demonstrated,” point to your own completed ledger row. At repository creation, no Windows exercise has been executed. Your resume's completed-action claims require you to run the lab and retain evidence; until then say “designed and implemented the lab automation and assessment methodology.”
+No Windows exercise has been executed yet. Describe a result as performed only when a completed ledger row and its evidence support it.
 
 ## Walk through the design
 
@@ -30,7 +30,7 @@ Before saying “I performed” or “I demonstrated,” point to your own compl
 
 **Why no universal detection accuracy?** No labeled experiment set exists yet. Event visibility and prevention depend on settings, versions and protocols.
 
-**What did you actually automate?** Static host networking, AD forest creation, directory seeding, domain join, a logging GPO, local advanced audit policy, health checks, evidence exports and selected TCP reachability tests. VM/OS installation and advanced attack execution remain manual.
+**What did you actually automate?** Static host networking, AD forest creation, directory seeding, domain join, a logging GPO, local advanced audit policy, health checks, evidence exports and selected TCP reachability tests. VM/OS installation and advanced attack execution remain manual. The PowerShell scripts have been syntax-checked, not run on Windows.
 
 **Why is this not a telecom network simulation in full?** It models identity and segmented IT access. It does not model carrier signaling, radio/core networks, redundancy or production scale.
 
@@ -41,9 +41,3 @@ Before saying “I performed” or “I demonstrated,” point to your own compl
 ## Five-minute demo once the lab is running
 
 Show topology → DNS/domain health → one OU/group/SPN → one collected graph relationship → one bounded test and corresponding event → remediation and the identical retest. Show original evidence locally; use redacted screenshots in the repository. Do not attempt all advanced techniques in a rushed interview demo.
-
-## Resume wording by evidence level
-
-- **Now:** “Developed a reproducible AD security assessment lab package with PowerShell provisioning, segmentation policy, ATT&CK-mapped runbooks and evidence-based reporting templates.”
-- **After deployment:** “Built and configured an isolated multi-VM AD lab with domain services, OUs, service identities, GPO logging and network segmentation.”
-- **After validated exercises:** Name only the specific techniques completed, tool versions, observed boundary and remediation outcome. Avoid claiming unseen attacks or enterprise-scale validation.

@@ -42,6 +42,12 @@ Set AUDIT01 to `10.77.30.50/24`, gateway `10.77.30.1`, DNS `10.77.10.10`. Confir
 
 Copy this repository into each Windows VM. Run an elevated **Windows PowerShell 5.1** console. Read scripts before execution. If a downloaded file is blocked, verify its provenance and use `Unblock-File` on the specific reviewed file; do not disable execution policy globally.
 
+Windows 11 blocks all scripts by default. On WS01, run this first in each new console; it applies to that window only:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+```
+
 On each Windows machine, replace the interface alias with the actual name from `Get-NetAdapter`:
 
 ```powershell
@@ -87,11 +93,42 @@ Record OS builds, tool versions, addresses, firewall policy hash, timestamps and
 
 ## 5. Optional exercise conditions
 
-For a lateral-movement exercise, add ONE temporary FW01 exception from AUDIT01 to SRV01 TCP 445, and enable only the corresponding server service/firewall rule needed for that experiment. Document it as an intentional change, not a baseline property. Delete the rule by its displayed nftables handle or reload the baseline policy afterward.
+For a lateral-movement exercise, add ONE temporary FW01 exception from AUDIT01 to SRV01 TCP 445, and allow SMB in on SRV01 with `Enable-NetFirewallRule -Name FPS-SMB-In-TCP`. If the rule was disabled before, disable it again afterward. Document it as an intentional change, not a baseline property.
 
-For a privilege relationship exercise, deliberately add `CORPLAB\Helpdesk-Lab` to the **SRV01 local** Administrators group and `alice.lab` to Helpdesk-Lab. Do this only after the checkpoint and record both changes. Remove the memberships afterward and reauthenticate so stale tokens do not invalidate the retest. Do not add these groups to Domain Admins.
+```bash
+sudo nft insert rule inet lab forward ip saddr 10.77.30.50 ip daddr 10.77.20.20 tcp dport 445 counter accept
+```
 
-For a weak-password service-account exercise, use a separate disposable test identity and an operator-chosen lab-only password; do not weaken the default domain policy or reuse the baseline service password. If policy prevents your proposed password, record prevention or choose a compliant test password. A successful offline recovery is optional and must be evidenced separately.
+Use `insert`, not `add`. `add` places the rule after the final drop, where it never matches. To remove it, save the counters to a file with `sudo nft -a list ruleset > ~/fw01-counters.txt`, because the reload resets them to zero. Then reload the baseline with `sudo nft -f config/router.nft`. Connections that are already open survive the reload, so close the SMB session on AUDIT01 and retest with a new connection.
+
+The Pass-the-Hash and weak-password exercises each need a disposable account. Create it on DC01, and delete it afterward with `Remove-ADUser`:
+
+```powershell
+New-ADUser -Name roast.test -SamAccountName roast.test -Path 'OU=ServiceAccounts,DC=corp,DC=lab,DC=test' -AccountPassword (Read-Host 'Lab-only password' -AsSecureString) -Enabled $true
+```
+
+The Pass-the-Hash exercise reads a harmless file from a lab share. Create the share on SRV01:
+
+```powershell
+New-Item -ItemType Directory C:\LabShare
+Set-Content C:\LabShare\marker.txt 'lab marker'
+New-SmbShare -Name LabShare -Path C:\LabShare -ReadAccess 'CORPLAB\roast.test'
+```
+
+Remove it afterward with `Remove-SmbShare -Name LabShare -Force` and delete the folder.
+
+For a privilege relationship exercise, deliberately add `CORPLAB\Helpdesk-Lab` to the **SRV01 local** Administrators group and `alice.lab` to Helpdesk-Lab. Do this only after the checkpoint and record both changes.
+
+```powershell
+# On DC01
+Add-ADGroupMember Helpdesk-Lab -Members alice.lab
+# On SRV01
+Add-LocalGroupMember -Group Administrators -Member 'CORPLAB\Helpdesk-Lab'
+```
+
+Remove the memberships afterward with `Remove-ADGroupMember` and `Remove-LocalGroupMember`, then reauthenticate so stale tokens do not invalidate the retest. Do not add these groups to Domain Admins.
+
+For a weak-password service-account exercise, use the disposable account with an operator-chosen lab-only password; do not weaken the default domain policy or reuse the baseline service password. Kerberoasting needs an SPN on that account, so run `setspn -S HTTP/roast-test.corp.lab.test roast.test` on DC01. If policy prevents your proposed password, record prevention or choose a compliant test password. A successful offline recovery is optional and must be evidenced separately.
 
 ## Troubleshooting
 

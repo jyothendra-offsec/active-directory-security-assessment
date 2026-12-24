@@ -1,6 +1,6 @@
 # Primary references
 
-Reviewed for project design on 2026-10-18. Verify syntax against the exact installed release; no tool version is claimed as runtime-tested here.
+Reviewed for project design on 2026-10-18. Verify syntax against the exact installed release; no Windows or assessment tool version has been tested. See [VALIDATION](VALIDATION.md) for the Linux checks.
 
 - [Microsoft AD DS installation](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-)
 - [Install-ADDSForest](https://learn.microsoft.com/en-us/powershell/module/addsdeployment/install-addsforest)
@@ -17,4 +17,4 @@ Reviewed for project design on 2026-10-18. Verify syntax against the exact insta
 - [NIST SP 800-115](https://csrc.nist.gov/pubs/sp/800/115/final)
 - [NIST SP 800-53 Rev. 5](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)
 
-Source guidance informed individual design choices. This project is independent and is not endorsed by Microsoft, SpecterOps, Fortra, MITRE or NIST.
+This project is independent and is not endorsed by Microsoft, SpecterOps, Fortra, MITRE or NIST.

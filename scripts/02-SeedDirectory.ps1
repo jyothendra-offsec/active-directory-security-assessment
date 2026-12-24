@@ -14,7 +14,10 @@ foreach($g in 'Helpdesk-Lab','Server-Operators-Lab','Employees-Lab'){
  }
 }
 foreach($u in 'alice.lab','bob.lab','analyst.lab','svc_web_lab'){
- if(-not (Get-ADUser -Filter "SamAccountName -eq '$u'")){
+ $existing=Get-ADUser -Filter "SamAccountName -eq '$u'"
+ # A password rejected by policy can leave a disabled account behind.
+ if($existing -and -not $existing.Enabled){throw "$u exists but is disabled. Run Set-ADAccountPassword -Reset and Enable-ADAccount, then rerun."}
+ if(-not $existing){
   $pw=Read-Host "Unique strong password for $u" -AsSecureString
   $ou=if($u -eq 'svc_web_lab'){'ServiceAccounts'}else{'People'}
   New-ADUser -Name $u -SamAccountName $u -UserPrincipalName "$u@corp.lab.test" -Path "OU=$ou,$base" -AccountPassword $pw -Enabled $true
